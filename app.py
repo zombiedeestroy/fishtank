@@ -15,8 +15,9 @@ from config import Config
 from database import db
 from models import (
     Office, User, Fish, seed_if_empty, ensure_columns,
-    STYLES, HATS, OUTFITS, THEMES, EVENTS, COLOURS,
-    STYLE_IDS, HAT_IDS, OUTFIT_IDS, THEME_IDS, EVENT_IDS, CONTINUOUS_EVENTS,
+    STYLES, SPECIES, PATTERNS, ACCESSORIES, HATS, OUTFITS, THEMES, EVENTS, COLOURS,
+    STYLE_IDS, SPECIES_IDS, PATTERN_IDS, ACCESSORY_IDS,
+    HAT_IDS, OUTFIT_IDS, THEME_IDS, EVENT_IDS, CONTINUOUS_EVENTS,
 )
 
 app = Flask(__name__)
@@ -90,9 +91,15 @@ def apply_fish_fields(fish, data):
         fish.name = name
     colour = data.get("colour") or fish.colour
     fish.colour = colour if COLOUR_RE.match(colour) else "#ff8c42"
+    colour2 = data.get("colour2") or fish.colour2
+    fish.colour2 = colour2 if COLOUR_RE.match(colour2) else "#ffffff"
     fish.style = data.get("style") if data.get("style") in STYLE_IDS else fish.style
+    fish.species = data.get("species") if data.get("species") in SPECIES_IDS else "fish"
+    fish.pattern = data.get("pattern") if data.get("pattern") in PATTERN_IDS else "none"
     fish.hat = data.get("hat") if data.get("hat") in HAT_IDS else "none"
     fish.outfit = data.get("outfit") if data.get("outfit") in OUTFIT_IDS else "none"
+    fish.accessory = data.get("accessory") if data.get("accessory") in ACCESSORY_IDS else "none"
+    fish.name_emoji = (data.get("name_emoji") or "")[:8]
     fish.speed = clamp(data.get("speed"), 0.2, 3.0, 1.0)
     fish.sway = clamp(data.get("sway"), 0.0, 3.0, 1.0)
     fish.size = clamp(data.get("size"), 0.6, 1.6, 1.0)
@@ -115,7 +122,8 @@ def tank(slug):
     my_fish = find_my_fish(office)
     return render_template(
         "tank.html", office=office, my_fish=my_fish,
-        styles=STYLES, hats=HATS, outfits=OUTFITS, colours=COLOURS,
+        styles=STYLES, species=SPECIES, patterns=PATTERNS, accessories=ACCESSORIES,
+        hats=HATS, outfits=OUTFITS, colours=COLOURS,
         themes=THEMES, events=EVENTS,
     )
 

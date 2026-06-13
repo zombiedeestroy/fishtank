@@ -210,17 +210,186 @@
   }
 
   /* =====================================================================
-     COMPOSE
+     SPECIES — alternative body SHAPES. Each returns body SVG in the same
+     150x120 viewBox, head on the right, eye ~ (104,56), so hats/outfits/
+     accessories still line up. Returns {svg, clipPath} where clipPath is a
+     path string used to clip patterns to the body.
      ===================================================================== */
-  window.fishSVG = function (colour, hat, outfit, style) {
-    outfit = outfit || "none";
-    style = BODIES[style] ? style : "chunky";
+  function bodyPuffer(c, id) {
+    const d = darken(c, .3), l = lighten(c, .4), dd = darken(c, .5);
+    // round spiky pufferfish
+    let spikes = '';
+    for (let a = 0; a < 360; a += 30) {
+      const rad = a * Math.PI/180, r1 = 40, r2 = 50;
+      const x1 = 72 + Math.cos(rad)*r1, y1 = 66 + Math.sin(rad)*r1;
+      const x2 = 72 + Math.cos(rad)*r2, y2 = 66 + Math.sin(rad)*r2;
+      const px = 72 + Math.cos(rad+0.13)*r1, py = 66 + Math.sin(rad+0.13)*r1;
+      spikes += `<polygon points="${x1},${y1} ${x2},${y2} ${px},${py}" fill="${d}"/>`;
+    }
+    return { clip: 'M 32 66 A 40 40 0 1 1 112 66 A 40 40 0 1 1 32 66 Z', svg: `
+      <defs><radialGradient id="g${id}" cx="42%" cy="36%" r="72%"><stop offset="0%" stop-color="${l}"/><stop offset="60%" stop-color="${c}"/><stop offset="100%" stop-color="${d}"/></radialGradient></defs>
+      ${spikes}
+      <circle cx="72" cy="66" r="40" fill="url(#g${id})"/>
+      <path d="M 44 80 Q 72 98 100 80 Q 86 90 44 80 Z" fill="${l}" opacity="0.4"/>
+      <circle cx="100" cy="58" r="9" fill="#fff"/><circle cx="103" cy="60" r="4.5" fill="#1d2030"><animate attributeName="r" values="4.5;4.5;0.8;4.5" keyTimes="0;0.92;0.95;1" dur="4s" repeatCount="indefinite"/></circle><circle cx="105" cy="57" r="1.6" fill="#fff"/>
+      <path d="M 104 76 Q 110 80 105 84" stroke="${dd}" stroke-width="2.4" fill="none" stroke-linecap="round"/>` };
+  }
+  function bodyEel(c, id) {
+    const d = darken(c, .3), l = lighten(c, .35), dd = darken(c, .55);
+    return { clip: 'M 10 66 Q 42 44 78 56 Q 116 70 134 60 Q 116 78 78 74 Q 42 88 10 66 Z', svg: `
+      <defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${l}"/><stop offset="100%" stop-color="${d}"/></linearGradient></defs>
+      <path d="M 6 66 Q 40 38 78 54 Q 120 70 138 58 L 138 66 Q 120 84 78 78 Q 40 94 6 66 Z" fill="url(#g${id})">
+        <animate attributeName="d" values="M 6 66 Q 40 38 78 54 Q 120 70 138 58 L 138 66 Q 120 84 78 78 Q 40 94 6 66 Z;
+          M 6 66 Q 40 90 78 72 Q 120 56 138 70 L 138 62 Q 120 48 78 60 Q 40 44 6 66 Z;
+          M 6 66 Q 40 38 78 54 Q 120 70 138 58 L 138 66 Q 120 84 78 78 Q 40 94 6 66 Z" dur="2.6s" repeatCount="indefinite"/></path>
+      <circle cx="126" cy="60" r="6" fill="#fff"/><circle cx="128" cy="61" r="3" fill="#1d2030"/><circle cx="129" cy="59.5" r="1" fill="#fff"/>
+      <path d="M 134 66 Q 138 68 135 71" stroke="${dd}" stroke-width="2" fill="none" stroke-linecap="round"/>` };
+  }
+  function bodySeahorse(c, id) {
+    const d = darken(c, .3), l = lighten(c, .4), dd = darken(c, .55);
+    return { clip: 'M 70 16 Q 96 18 92 48 Q 88 76 70 84 Q 58 104 78 110 Q 60 112 54 98 Q 50 78 66 70 Q 74 50 64 36 Q 60 18 70 16 Z', svg: `
+      <defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${l}"/><stop offset="100%" stop-color="${d}"/></linearGradient></defs>
+      <path d="M 64 70 Q 50 78 56 96 Q 60 110 76 106 Q 64 104 62 94 Q 60 82 70 78 Z" fill="${d}">
+        <animateTransform attributeName="transform" type="rotate" values="-5 64 80; 6 64 80; -5 64 80" dur="1.8s" repeatCount="indefinite"/></path>
+      <path d="M 70 16 Q 98 18 92 50 Q 88 74 68 80 Q 80 60 72 44 Q 68 24 70 16 Z" fill="url(#g${id})"/>
+      <path d="M 88 22 Q 100 18 96 30 Q 92 30 88 30 Z" fill="${d}"/>
+      <path d="M 70 18 Q 84 16 90 26" stroke="${d}" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M 92 34 Q 100 38 96 46 M 90 48 Q 98 52 94 60" stroke="${d}" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="82" cy="30" r="5.5" fill="#fff"/><circle cx="84" cy="31" r="2.8" fill="#1d2030"/><circle cx="85" cy="29.8" r="1" fill="#fff"/>` };
+  }
+  function bodyShark(c, id) {
+    const d = darken(c, .32), l = lighten(c, .3), dd = darken(c, .55);
+    const belly = lighten(c, .55);
+    return { clip: 'M 30 64 Q 64 34 118 50 Q 138 54 138 64 Q 138 74 118 80 Q 64 96 30 64 Z', svg: `
+      <defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${l}"/><stop offset="60%" stop-color="${c}"/><stop offset="100%" stop-color="${d}"/></linearGradient></defs>
+      <path d="M 34 64 L 6 42 Q 16 64 6 64 Q 16 64 4 86 Z" fill="${d}">
+        <animateTransform attributeName="transform" type="rotate" values="-7 32 64; 7 32 64; -7 32 64" dur="0.8s" repeatCount="indefinite"/></path>
+      <path d="M 70 40 L 96 14 L 100 44 Z" fill="${d}"/>
+      <path d="M 30 64 Q 64 32 118 48 Q 138 52 138 64 Q 138 76 118 82 Q 64 96 30 64 Z" fill="url(#g${id})"/>
+      <path d="M 40 72 Q 80 92 124 74 Q 90 84 40 72 Z" fill="${belly}" opacity="0.75"/>
+      <path d="M 70 78 Q 64 92 78 92 Q 80 84 80 78 Z" fill="${d}"/>
+      <circle cx="116" cy="58" r="6" fill="#fff"/><circle cx="118" cy="59" r="3" fill="#1d2030"/><circle cx="119" cy="57.5" r="1" fill="#fff"/>
+      <path d="M 126 68 L 136 66 L 132 71 L 138 70" stroke="${dd}" stroke-width="1.6" fill="none"/>
+      <path d="M 96 62 Q 92 66 96 70 M 102 62 Q 98 66 102 70" stroke="${dd}" stroke-width="1.5" fill="none" opacity="0.5"/>` };
+  }
+  const SPECIES_BODIES = { puffer: bodyPuffer, eel: bodyEel, seahorse: bodySeahorse, shark: bodyShark };
+
+  /* =====================================================================
+     PATTERNS — overlaid on the body, clipped to its shape, using colour2.
+     ===================================================================== */
+  function patternSVG(pattern, colour2, clipId, fadeId) {
+    if (!pattern || pattern === "none") return "";
+    const clip = clipId ? ` clip-path="url(#${clipId})"` : "";
+    switch (pattern) {
+      case "stripes": {
+        let s = '';
+        for (let x = 20; x < 130; x += 16) s += `<rect x="${x}" y="20" width="7" height="92" fill="${colour2}" opacity="0.55"/>`;
+        return `<g${clip}>${s}</g>`;
+      }
+      case "spots": {
+        const pts = [[58,54],[78,72],[96,52],[64,80],[86,86],[48,68],[72,58]];
+        return `<g${clip}>${pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${5+(i%3)}" fill="${colour2}" opacity="0.6"/>`).join('')}</g>`;
+      }
+      case "belly":
+        return `<g${clip}><path d="M 20 80 Q 72 116 130 80 L 130 120 L 20 120 Z" fill="${colour2}" opacity="0.7"/></g>`;
+      case "fade":
+        return `<g${clip}><rect x="0" y="0" width="150" height="120" fill="${colour2}" opacity="0.5" mask="url(#fadeclip${fadeId})"/></g>`;
+      default: return "";
+    }
+  }
+
+  /* =====================================================================
+     ACCESSORIES — stack on top of everything, near the face (eye ~104,56).
+     ===================================================================== */
+  function accessorySVG(acc) {
+    switch (acc) {
+      case "glasses": return `<circle cx="100" cy="56" r="10" fill="none" stroke="#1d2030" stroke-width="2.2"/>
+        <circle cx="120" cy="55" r="9" fill="none" stroke="#1d2030" stroke-width="2.2"/><path d="M 110 55 L 111 55" stroke="#1d2030" stroke-width="2.2"/><path d="M 90 56 L 84 54" stroke="#1d2030" stroke-width="2.2"/>`;
+      case "shades": return `<path d="M 88 50 Q 100 48 110 51 Q 112 62 100 64 Q 90 62 88 52 Z" fill="#1d2030"/>
+        <path d="M 112 50 Q 124 48 132 52 Q 132 62 122 64 Q 113 62 112 52 Z" fill="#1d2030"/><path d="M 110 51 L 112 51" stroke="#1d2030" stroke-width="3"/><path d="M 88 51 L 82 49" stroke="#1d2030" stroke-width="3"/>`;
+      case "monocle": return `<circle cx="104" cy="57" r="11" fill="rgba(255,255,255,0.2)" stroke="#d4a017" stroke-width="2.5"/>
+        <path d="M 104 68 Q 100 84 110 92" stroke="#d4a017" stroke-width="1.5" fill="none"/>`;
+      case "bowtie": return `<g transform="translate(72,96)"><polygon points="0,0 -14,-9 -14,9" fill="#d62839"/><polygon points="0,0 14,-9 14,9" fill="#d62839"/><circle cx="0" cy="0" r="4" fill="#9b1c2c"/></g>`;
+      case "mustache": return `<path d="M 104 80 Q 110 74 116 80 Q 110 84 104 80 Z M 104 80 Q 98 74 92 80 Q 98 84 104 80 Z" fill="#3d2b1f"/>`;
+      case "pipe": return `<path d="M 116 78 Q 132 78 132 66" stroke="#5e4326" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="132" cy="62" rx="6" ry="4" fill="#7a5a2e"/>
+        <circle cx="138" cy="52" r="4" fill="rgba(255,255,255,0.5)" stroke="rgba(255,255,255,0.7)"><animate attributeName="cy" values="52;36" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.8;0" dur="2s" repeatCount="indefinite"/></circle>`;
+      case "earring": return `<circle cx="90" cy="72" r="4" fill="none" stroke="#ffd23f" stroke-width="2"/><circle cx="90" cy="78" r="2.5" fill="#ffd23f"/>`;
+      default: return "";
+    }
+  }
+
+  /* Per-species anchors. hat = translate+scale for the hat group so it sits
+     on the head; acc = translate+scale for accessories near the eye; the
+     standard fish (eye ~104,56, head-top ~x100) is the identity baseline. */
+  const ANCHORS = {
+    fish:     { hat: "", acc: "", outfit: "" },
+    puffer:   { hat: "translate(-2,-4)", acc: "", outfit: "" },
+    eel:      { hat: "translate(22,30) scale(0.6)", acc: "translate(20,20) scale(0.62)", outfit: "hide" },
+    seahorse: { hat: "translate(-22,-8) scale(0.7)", acc: "translate(-22,-26) scale(0.72)", outfit: "hide" },
+    shark:    { hat: "translate(8,8) scale(0.92)", acc: "translate(10,2)", outfit: "hide" },
+  };
+
+  function wrap(transform, inner) {
+    if (!inner) return "";
+    return transform ? `<g transform="${transform}">${inner}</g>` : inner;
+  }
+
+  /* =====================================================================
+     COMPOSE  — fishSVG(opts) where opts has colour, colour2, style,
+     species, pattern, hat, outfit, accessory.
+     Back-compat: fishSVG(colour, hat, outfit, style) still works.
+     ===================================================================== */
+  window.fishSVG = function (a, b, c2, d2) {
+    let o;
+    if (typeof a === "object" && a !== null) o = a;
+    else o = { colour: a, hat: b, outfit: c2, style: d2 };
+
+    const colour = o.colour || "#ff8c42";
+    const colour2 = o.colour2 || "#ffffff";
+    const style = BODIES[o.style] ? o.style : "chunky";
+    const species = o.species || "fish";
+    const pattern = o.pattern || "none";
+    const hat = o.hat || "none";
+    const outfit = o.outfit || "none";
+    const accessory = o.accessory || "none";
+    const anchor = ANCHORS[species] || ANCHORS.fish;
+
     const id = "f" + (uid++);
     const dark = darken(colour, .35);
-    const behind = outfit === "cape" ? capeSVG() : "";
-    const front = outfit === "cape" ? "" : (outfitSVG(outfit, colour, dark) || "");
-    const cls = style === "pixel" ? "fish-art pixel" : "fish-art";
+
+    // body + clip for pattern
+    let bodySvg, clipPath = null;
+    if (SPECIES_BODIES[species]) { const r = SPECIES_BODIES[species](colour, id); bodySvg = r.svg; clipPath = r.clip; }
+    else bodySvg = BODIES[style](colour, id);
+
+    // Outfits are drawn for the standard fish body; on the long/odd species
+    // they'd float in space, so we hide them there (anchor.outfit === "hide").
+    const showOutfit = anchor.outfit !== "hide" && outfit !== "none";
+    const behind = (showOutfit && outfit === "cape") ? capeSVG() : "";
+    const front = (showOutfit && outfit !== "cape") ? (outfitSVG(outfit, colour, dark) || "") : "";
+
+    let patternLayer = "", defs = "";
+    if (pattern !== "none") {
+      const cp = clipPath
+        ? clipPath
+        : (style === "classic"
+            ? "M 38 66 a 40 28 0 1 0 80 0 a 40 28 0 1 0 -80 0"
+            : (style === "sleek"
+                ? "M 36 58 Q 60 30 110 42 Q 134 50 134 58 Q 134 66 110 74 Q 60 86 36 58 Z"
+                : "M 34 66 a 46 34 0 1 0 92 0 a 46 34 0 1 0 -92 0"));
+      defs = `<clipPath id="clip${id}"><path d="${cp}"/></clipPath>`;
+      if (pattern === "fade") {
+        defs += `<linearGradient id="fadeg${id}" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#fff"/><stop offset="55%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/></linearGradient>
+          <mask id="fadeclip${id}"><rect x="0" y="0" width="150" height="120" fill="url(#fadeg${id})"/></mask>`;
+      }
+      patternLayer = patternSVG(pattern, colour2, "clip" + id, id);
+    }
+
+    const cls = (style === "pixel" && species === "fish") ? "fish-art pixel" : "fish-art";
     return `<svg viewBox="0 0 150 120" xmlns="http://www.w3.org/2000/svg" class="${cls}">
-      ${behind}${BODIES[style](colour, id)}${front}${hatSVG(hat)}</svg>`;
+      <defs>${defs}</defs>
+      ${behind}${bodySvg}${patternLayer}${front}${wrap(anchor.hat, hatSVG(hat))}${wrap(anchor.acc, accessorySVG(accessory))}</svg>`;
   };
 })();

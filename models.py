@@ -15,6 +15,37 @@ STYLES = [
     {"id": "classic", "label": "Classic"},
 ]
 
+# Species change the body SHAPE (drawn in fish.js bodyFor*). "fish" uses the
+# chosen style above; the others are their own distinct shapes.
+SPECIES = [
+    {"id": "fish",       "label": "Classic fish"},
+    {"id": "puffer",     "label": "Pufferfish"},
+    {"id": "eel",        "label": "Eel"},
+    {"id": "seahorse",   "label": "Seahorse"},
+    {"id": "shark",      "label": "Lil shark"},
+]
+
+# Patterns overlay on the body (drawn in fish.js patternSVG) using a second colour.
+PATTERNS = [
+    {"id": "none",    "label": "Plain"},
+    {"id": "stripes", "label": "Stripes"},
+    {"id": "spots",   "label": "Spots"},
+    {"id": "belly",   "label": "Two-tone belly"},
+    {"id": "fade",    "label": "Gradient fade"},
+]
+
+# Accessories stack ON TOP of hats + outfits (drawn in fish.js accessorySVG).
+ACCESSORIES = [
+    {"id": "none",     "label": "None"},
+    {"id": "glasses",  "label": "Glasses"},
+    {"id": "shades",   "label": "Sunglasses"},
+    {"id": "monocle",  "label": "Monocle"},
+    {"id": "bowtie",   "label": "Bow tie"},
+    {"id": "mustache", "label": "Moustache"},
+    {"id": "pipe",     "label": "Bubble pipe"},
+    {"id": "earring",  "label": "Earring"},
+]
+
 HATS = [
     {"id": "none",       "label": "No hat"},
     {"id": "party",      "label": "Party hat"},
@@ -78,6 +109,9 @@ EVENTS = [
 ]
 
 STYLE_IDS = {s["id"] for s in STYLES}
+SPECIES_IDS = {s["id"] for s in SPECIES}
+PATTERN_IDS = {p["id"] for p in PATTERNS}
+ACCESSORY_IDS = {a["id"] for a in ACCESSORIES}
 HAT_IDS = {h["id"] for h in HATS}
 OUTFIT_IDS = {o["id"] for o in OUTFITS}
 THEME_IDS = {t["id"] for t in THEMES}
@@ -142,9 +176,14 @@ class Fish(db.Model):
     name = db.Column(db.String(32), nullable=False)
 
     colour = db.Column(db.String(16), nullable=False, default="#ff8c42")
+    colour2 = db.Column(db.String(16), nullable=False, default="#ffffff")  # for patterns
     style = db.Column(db.String(20), nullable=False, default="chunky")
+    species = db.Column(db.String(20), nullable=False, default="fish")
+    pattern = db.Column(db.String(20), nullable=False, default="none")
     hat = db.Column(db.String(40), nullable=False, default="none")
     outfit = db.Column(db.String(40), nullable=False, default="none")
+    accessory = db.Column(db.String(40), nullable=False, default="none")
+    name_emoji = db.Column(db.String(8), nullable=False, default="")
 
     speed = db.Column(db.Float, nullable=False, default=1.0)    # 0.2 .. 3.0
     sway = db.Column(db.Float, nullable=False, default=1.0)     # 0.0 .. 3.0
@@ -161,9 +200,14 @@ class Fish(db.Model):
             "fish_id": self.fish_id,
             "name": self.name,
             "colour": self.colour,
+            "colour2": self.colour2,
             "style": self.style,
+            "species": self.species,
+            "pattern": self.pattern,
             "hat": self.hat,
             "outfit": self.outfit,
+            "accessory": self.accessory,
+            "name_emoji": self.name_emoji,
             "speed": self.speed,
             "sway": self.sway,
             "size": self.size,
@@ -185,12 +229,17 @@ def ensure_columns():
     from sqlalchemy import text
     wanted = {
         "fish": {
-            "style":     "VARCHAR(20) NOT NULL DEFAULT 'chunky'",
-            "outfit":    "VARCHAR(40) NOT NULL DEFAULT 'none'",
-            "speed":     "FLOAT NOT NULL DEFAULT 1.0",
-            "sway":      "FLOAT NOT NULL DEFAULT 1.0",
-            "size":      "FLOAT NOT NULL DEFAULT 1.0",
-            "randomize": "BOOLEAN NOT NULL DEFAULT 0",
+            "style":      "VARCHAR(20) NOT NULL DEFAULT 'chunky'",
+            "species":    "VARCHAR(20) NOT NULL DEFAULT 'fish'",
+            "pattern":    "VARCHAR(20) NOT NULL DEFAULT 'none'",
+            "colour2":    "VARCHAR(16) NOT NULL DEFAULT '#ffffff'",
+            "accessory":  "VARCHAR(40) NOT NULL DEFAULT 'none'",
+            "name_emoji": "VARCHAR(8) NOT NULL DEFAULT ''",
+            "outfit":     "VARCHAR(40) NOT NULL DEFAULT 'none'",
+            "speed":      "FLOAT NOT NULL DEFAULT 1.0",
+            "sway":       "FLOAT NOT NULL DEFAULT 1.0",
+            "size":       "FLOAT NOT NULL DEFAULT 1.0",
+            "randomize":  "BOOLEAN NOT NULL DEFAULT 0",
         },
         "office": {
             "night":         "BOOLEAN NOT NULL DEFAULT 0",
@@ -218,19 +267,24 @@ def seed_if_empty():
     db.session.add(office)
     db.session.flush()
 
-    # name, colour, style, hat, outfit
+    # name, colour, style, species, pattern, hat, outfit, accessory
     defaults = [
-        ("Bubbles",      "#ff8c42", "chunky",  "party",  "none"),
-        ("Captain Fins", "#4cc9f0", "sleek",   "viking", "gladiator"),
-        ("Nigel",        "#0ead69", "chunky",  "top",    "tux"),
-        ("Sushi",        "#f72585", "sleek",   "none",   "scarf"),
-        ("Gandalfish",   "#b5179e", "chunky",  "wizard", "cape"),
-        ("Dr. Gill",     "#f0f0f0", "sleek",   "none",   "labcoat"),
-        ("8-Bit Bob",    "#8ac926", "pixel",   "crown",  "none"),
+        ("Bubbles",      "#ff8c42", "chunky", "fish",     "stripes", "party",  "none",      "none"),
+        ("Captain Fins", "#4cc9f0", "sleek",  "fish",     "none",    "viking", "gladiator", "none"),
+        ("Nigel",        "#0ead69", "chunky", "fish",     "spots",   "top",    "tux",       "monocle"),
+        ("Sushi",        "#f72585", "sleek",  "fish",     "belly",   "none",   "scarf",     "shades"),
+        ("Gandalfish",   "#b5179e", "chunky", "fish",     "fade",    "wizard", "cape",      "glasses"),
+        ("Dr. Gill",     "#f0f0f0", "sleek",  "fish",     "none",    "none",   "labcoat",   "glasses"),
+        ("8-Bit Bob",    "#8ac926", "pixel",  "fish",     "none",    "crown",  "none",      "none"),
+        ("Sir Puff",     "#ffd23f", "chunky", "puffer",   "spots",   "none",   "bowtie",    "mustache"),
+        ("Slinky",       "#0ead69", "chunky", "eel",      "stripes", "none",   "none",      "none"),
+        ("Neddy",        "#4361ee", "chunky", "seahorse", "none",    "none",   "none",      "none"),
+        ("Chompers",     "#9aa3ad", "sleek",  "shark",    "belly",   "none",   "none",      "shades"),
     ]
-    for name, colour, style, hat, outfit in defaults:
+    for name, colour, style, species, pattern, hat, outfit, accessory in defaults:
         db.session.add(Fish(office_id=office.office_id, name=name, colour=colour,
-                            style=style, hat=hat, outfit=outfit, randomize=True))
+                            style=style, species=species, pattern=pattern, hat=hat,
+                            outfit=outfit, accessory=accessory, randomize=True))
 
     db.session.commit()
     print("Seeded database with Test Office and default fish.")

@@ -86,8 +86,65 @@
                       font-size: 12px; color: rgba(255,255,255,0.6); background: rgba(6,33,56,0.4);
                       backdrop-filter: blur(6px); padding: 6px 14px; border-radius: 99px; pointer-events: none; }
 
+        /* fun menu */
+        .fun-menu { position: fixed; top: 70px; right: 16px; z-index: 55; width: 300px;
+                    background: rgba(8,38,62,0.92); border: 1px solid rgba(255,255,255,0.18);
+                    backdrop-filter: blur(14px); border-radius: 18px; padding: 14px;
+                    box-shadow: 0 12px 40px rgba(0,0,0,0.4); display: none; }
+        .fun-menu.show { display: block; animation: funPop 0.18s ease; }
+        @keyframes funPop { from { transform: translateY(-8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .fun-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .fun-item { font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: 8px;
+                    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: #fff;
+                    border-radius: 12px; padding: 10px 12px; font-size: 20px; transition: background 0.15s, transform 0.1s; }
+        .fun-item span { font-size: 12px; font-weight: 600; }
+        .fun-item:hover { background: rgba(255,179,92,0.16); transform: translateY(-2px); }
+        .fun-stats { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.12);
+                     font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+        .fun-stats b { color: var(--accent-lt); }
+
+        /* kiosk mode hides all chrome */
+        body.kiosk .ui-top, body.kiosk .click-hint, body.kiosk .fun-menu { display: none !important; }
+        .kiosk-exit { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 56;
+                      font-size: 12px; color: rgba(255,255,255,0.5); background: rgba(6,33,56,0.5);
+                      padding: 6px 14px; border-radius: 99px; display: none; }
+        body.kiosk .kiosk-exit { display: block; animation: fadeOut 4s forwards; }
+        @keyframes fadeOut { 0%,60% { opacity: 1; } 100% { opacity: 0; } }
+
+        /* tap-glass sign */
+        .glass-sign { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(0.8); z-index: 58;
+                      background: rgba(220,40,57,0.92); color: #fff; font-weight: 700; font-size: 18px;
+                      padding: 14px 28px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+                      opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
+        .glass-sign.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+        body.glass-shake #fish-layer, body.glass-shake #theme-layer, body.glass-shake .sand,
+        body.glass-shake .seaweed-bed { animation: glassShake 0.4s ease; }
+        @keyframes glassShake { 0%,100%{transform:translateX(0);} 20%{transform:translateX(-10px);} 40%{transform:translateX(9px);} 60%{transform:translateX(-6px);} 80%{transform:translateX(4px);} }
+
+        .laser-dot { position: fixed; width: 16px; height: 16px; border-radius: 50%; z-index: 30; pointer-events: none;
+                     background: radial-gradient(circle at 40% 40%, #ff5a5a, #c00); box-shadow: 0 0 12px 4px rgba(255,40,40,0.7); }
+        body.laser-on { cursor: none; }
+
+        .fish.dragging { z-index: 60 !important; cursor: grabbing; filter: drop-shadow(0 12px 16px rgba(0,0,0,0.5)); }
+        .chat-bubble { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+                       background: #fff; color: #1d2030; font-size: 12px; font-weight: 600; white-space: nowrap;
+                       padding: 4px 10px; border-radius: 12px; margin-bottom: 4px; box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+                       animation: chatPop 3s ease forwards; pointer-events: none; }
+        .chat-bubble::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+                              border: 5px solid transparent; border-top-color: #fff; }
+        @keyframes chatPop { 0%{opacity:0;transform:translateX(-50%) translateY(4px) scale(0.8);} 12%,80%{opacity:1;transform:translateX(-50%) translateY(0) scale(1);} 100%{opacity:0;} }
+        .zzz { position: absolute; bottom: 100%; left: 60%; font-size: 13px; color: rgba(255,255,255,0.7);
+               animation: zzzFloat 2.4s ease-in-out infinite; pointer-events: none; }
+        @keyframes zzzFloat { 0%{opacity:0;transform:translate(0,0) scale(0.7);} 30%{opacity:1;} 100%{opacity:0;transform:translate(10px,-22px) scale(1.1);} }
+
         /* ---------- events ---------- */
         .ev { position: fixed; pointer-events: none; }
+        .food { position: fixed; width: 6px; height: 6px; border-radius: 2px; background: #c9822e;
+                box-shadow: 0 0 3px rgba(201,130,46,0.6); z-index: 9; pointer-events: none; }
+        .food-heart { position: fixed; z-index: 12; pointer-events: none; font-size: 16px;
+                      animation: heartUp 1.2s ease-out forwards; }
+        @keyframes heartUp { from { transform: translateY(0) scale(0.6); opacity: 0; }
+                             20% { opacity: 1; } to { transform: translateY(-40px) scale(1.1); opacity: 0; } }
         .raindrop { position: fixed; top: -30px; width: 2.5px; height: 18px; border-radius: 2px;
                     background: linear-gradient(rgba(180,220,255,0.1), rgba(190,225,255,0.85)); animation: rainFall linear forwards; }
         @keyframes rainFall { to { transform: translateY(110vh); } }
@@ -284,6 +341,8 @@
     <div class="glass office-pill">🐠 {{ office.name }}<span>fishtank</span></div>
     <div class="ui-actions">
         <button class="btn btn-primary" id="open-add">➕ Add a fish</button>
+        <button class="btn btn-ghost" id="feed-btn">🍤 Feed</button>
+        <button class="btn btn-ghost" id="fun-btn">🎉 Fun</button>
         <button class="btn btn-ghost" id="open-settings">⚙️ Tank settings</button>
         {% if current_user.is_authenticated %}
             <a class="btn btn-ghost" href="{{ url_for('logout') }}">Log out</a>
@@ -292,7 +351,30 @@
         {% endif %}
     </div>
 </div>
-<div class="click-hint">Tip: click any fish to edit it</div>
+<div class="click-hint" id="click-hint">Tip: click any fish to edit it · drag them around · double-click to poke</div>
+
+<!-- Fun menu -->
+<div class="fun-menu" id="fun-menu">
+    <div class="fun-grid">
+        <button class="fun-item" data-fun="race">🏁<span>Fish race</span></button>
+        <button class="fun-item" data-fun="laser">🔴<span>Laser toy</span></button>
+        <button class="fun-item" data-fun="ball">⚽<span>Drop a ball</span></button>
+        <button class="fun-item" data-fun="glass">👆<span>Tap the glass</span></button>
+        <button class="fun-item" data-fun="diver">🤿<span>Send a diver</span></button>
+        <button class="fun-item" data-fun="duck">🦆<span>Rubber duck</span></button>
+        <button class="fun-item" data-fun="sub">🚢<span>Submarine</span></button>
+        <button class="fun-item" data-fun="bottle">🍾<span>Msg in bottle</span></button>
+        <button class="fun-item" data-fun="sock">🧦<span>Lost sock</span></button>
+        <button class="fun-item" data-fun="kiosk">📺<span>Kiosk mode</span></button>
+    </div>
+    <div class="fun-stats" id="fun-stats"></div>
+</div>
+
+<!-- kiosk exit hint -->
+<div class="kiosk-exit" id="kiosk-exit">Press <b>Esc</b> to exit kiosk mode</div>
+
+<!-- tap-glass sign -->
+<div class="glass-sign" id="glass-sign">🚫 Please don't tap the glass!</div>
 
 <!-- =================== SETTINGS PANEL =================== -->
 <div class="scrim" id="settings-scrim"></div>
@@ -373,10 +455,21 @@
         <div class="tab-page active" id="tab-basics">
             <div class="group">
                 <div class="sign">📛 Name</div>
-                <input class="ed-input" id="ed-name" maxlength="32" placeholder="e.g. Bubbles">
+                <div style="display:flex; gap:8px;">
+                    <input class="ed-input" id="ed-name" maxlength="32" placeholder="e.g. Bubbles" style="flex:1;">
+                    <input class="ed-input" id="ed-emoji" maxlength="4" placeholder="🐟" style="width:64px; text-align:center;" title="Optional emoji on the name tag">
+                </div>
             </div>
             <div class="group">
-                <div class="sign">🐠 Style</div>
+                <div class="sign">🐡 Species</div>
+                <div class="pick-grid" id="ed-species">
+                    {% for s in species %}
+                    <div class="pick" data-pick="species" data-id="{{ s.id }}"><div class="pthumb" data-species-thumb="{{ s.id }}"></div><div class="plabel">{{ s.label }}</div></div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="group" id="style-group">
+                <div class="sign">🐠 Style <span style="font-weight:400;font-size:11px;opacity:0.7;">(classic fish only)</span></div>
                 <div class="style-row" id="ed-styles">
                     {% for s in styles %}
                     <div class="pick" data-pick="style" data-id="{{ s.id }}"><div class="pthumb" data-style-thumb="{{ s.id }}"></div><div class="plabel">{{ s.label }}</div></div>
@@ -386,8 +479,22 @@
             <div class="group">
                 <div class="sign">🎨 Colour</div>
                 <div class="swatches">
-                    {% for c in colours %}<div class="swatch" data-colour="{{ c }}" style="background: {{ c }}"></div>{% endfor %}
+                    {% for c in colours %}<div class="swatch" data-swatch-for="colour" data-colour="{{ c }}" style="background: {{ c }}"></div>{% endfor %}
                     <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,0.6)"><input type="color" id="ed-custom-colour" value="#ff8c42">custom</label>
+                </div>
+            </div>
+            <div class="group">
+                <div class="sign">🖌️ Pattern</div>
+                <div class="pick-grid" id="ed-patterns">
+                    {% for p in patterns %}<div class="pick" data-pick="pattern" data-id="{{ p.id }}"><div class="pthumb" data-pattern-thumb="{{ p.id }}"></div><div class="plabel">{{ p.label }}</div></div>{% endfor %}
+                </div>
+                <div style="margin-top:10px;">
+                    <div style="font-size:12px;color:rgba(255,255,255,0.55);margin-bottom:6px;">Pattern colour</div>
+                    <div class="swatches">
+                        {% for c in colours %}<div class="swatch" data-swatch-for="colour2" data-colour="{{ c }}" style="background: {{ c }}"></div>{% endfor %}
+                        <div class="swatch" data-swatch-for="colour2" data-colour="#ffffff" style="background:#ffffff"></div>
+                        <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,0.6)"><input type="color" id="ed-custom-colour2" value="#ffffff">custom</label>
+                    </div>
                 </div>
             </div>
             <div class="group">
@@ -400,6 +507,12 @@
                 <div class="sign">👔 Outfit</div>
                 <div class="pick-grid" id="ed-outfits">
                     {% for o in outfits %}<div class="pick" data-pick="outfit" data-id="{{ o.id }}"><div class="pthumb" data-outfit-thumb="{{ o.id }}"></div><div class="plabel">{{ o.label }}</div></div>{% endfor %}
+                </div>
+            </div>
+            <div class="group">
+                <div class="sign">🕶️ Accessory</div>
+                <div class="pick-grid" id="ed-accessories">
+                    {% for a in accessories %}<div class="pick" data-pick="accessory" data-id="{{ a.id }}"><div class="pthumb" data-accessory-thumb="{{ a.id }}"></div><div class="plabel">{{ a.label }}</div></div>{% endfor %}
                 </div>
             </div>
         </div>
@@ -545,46 +658,375 @@ function randDepth() { return TOP_MARGIN + Math.random()*Math.max(60, window.inn
 function effSpeedFactor(s) { return s.data.randomize ? s.randSpeed : s.data.speed; }
 function effSwayFactor(s)  { return s.data.randomize ? s.randSway  : s.data.sway; }
 
+// Build the options object fishSVG wants from a fish data record.
+function fishOpts(d) {
+    return { colour: d.colour, colour2: d.colour2, style: d.style, species: d.species,
+             pattern: d.pattern, hat: d.hat, outfit: d.outfit, accessory: d.accessory };
+}
+
+// Pointer position for fish reactions (fish gently flee the cursor)
+const pointer = { x: -9999, y: -9999, active: false };
+window.addEventListener('mousemove', e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; });
+window.addEventListener('mouseleave', () => pointer.active = false);
+
 function makeSwimmer(data) {
     const el = document.createElement('div'); el.className = 'fish'; el.title = 'Click to edit ' + data.name;
-    el.innerHTML = `<div class="fish-sprite">${fishSVG(data.colour, data.hat, data.outfit, data.style)}</div><div class="fish-name"></div>`;
-    el.querySelector('.fish-name').textContent = data.name;
-    el.addEventListener('click', () => openEditor(data.fish_id));
+    el.innerHTML = `<div class="fish-sprite">${fishSVG(fishOpts(data))}</div><div class="fish-name"></div>`;
+    setName(el, data);
     fishLayer.appendChild(el);
     const s = { data, el, sprite: el.querySelector('.fish-sprite'),
         x: Math.random()*(window.innerWidth-140), baseY: randDepth(),
         dir: Math.random()<0.5?-1:1, baseSpeed: 35+Math.random()*55,
         baseSway: 10+Math.random()*22, swayFreq: 0.4+Math.random()*0.9, phase: Math.random()*Math.PI*2,
-        wobbleTimer: 2+Math.random()*6, randSpeed: 0.5+Math.random()*2, randSway: 0.3+Math.random()*2 };
+        wobbleTimer: 2+Math.random()*6, randSpeed: 0.5+Math.random()*2, randSway: 0.3+Math.random()*2,
+        bank: 0, dart: 0, dartTimer: 5+Math.random()*10, vy: 0, prevY: 0,
+        nibble: 0, nibbleTimer: 6+Math.random()*12, fleeX: 0, fleeY: 0,
+        poke: 0, chatTimer: 8+Math.random()*20, dragging: false, held: false };
     s.el.style.width = (120*data.size)+'px';
     s.sprite.classList.toggle('face-left', s.dir===-1);
+    attachFishInteractions(s);
     return s;
 }
+
+// click = edit, drag = move/fling, double-click = poke
+function attachFishInteractions(s) {
+    let downX, downY, downT, moved = false;
+    const onDown = (e) => {
+        const p = e.touches ? e.touches[0] : e;
+        downX = p.clientX; downY = p.clientY; downT = performance.now(); moved = false;
+        s.held = true; s.grabOffX = p.clientX - s.x; s.grabOffY = p.clientY - s.baseY;
+        e.preventDefault();
+    };
+    const onMove = (e) => {
+        if (!s.held) return;
+        const p = e.touches ? e.touches[0] : e;
+        if (Math.hypot(p.clientX-downX, p.clientY-downY) > 6) { moved = true; s.dragging = true; s.el.classList.add('dragging'); }
+        if (s.dragging) {
+            s.x = Math.max(0, Math.min(window.innerWidth-120*s.data.size, p.clientX - s.grabOffX));
+            s.baseY = Math.max(TOP_MARGIN, Math.min(window.innerHeight-BOTTOM_MARGIN, p.clientY - s.grabOffY));
+            s.lastDragX = p.clientX; s.lastDragT = performance.now();
+            s.flingX = (p.clientX - (s.prevDragX ?? p.clientX));
+            s.prevDragX = p.clientX;
+        }
+    };
+    const onUp = (e) => {
+        if (!s.held) return;
+        s.held = false;
+        if (s.dragging) {
+            s.dragging = false; s.el.classList.remove('dragging');
+            if (s.flingX) { s.dir = s.flingX > 0 ? 1 : -1; s.dart = Math.min(3, Math.abs(s.flingX)/6); }
+            s.prevDragX = undefined;
+            bumpStat('drags');
+        } else if (performance.now() - downT < 300) {
+            // a tap — but wait to see if it's a double (poke) or single (edit)
+            if (s._tapTimer) { clearTimeout(s._tapTimer); s._tapTimer = null; pokeFish(s); }
+            else { s._tapTimer = setTimeout(() => { s._tapTimer = null; openEditor(s.data.fish_id); }, 240); }
+        }
+    };
+    s.el.addEventListener('mousedown', onDown);
+    s.el.addEventListener('touchstart', onDown, {passive:false});
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('touchmove', onMove, {passive:false});
+    window.addEventListener('mouseup', onUp);
+    window.addEventListener('touchend', onUp);
+}
+
+function pokeFish(s) {
+    s.poke = 1; bumpStat('pokes');
+    // startled spin
+    s.sprite.style.transition = 'transform 0.5s ease';
+    s.sprite.style.transform = (s.dir===-1?'scaleX(-1) ':'') + 'rotate(360deg)';
+    setTimeout(() => { s.sprite.style.transition='transform 0.35s ease'; s.sprite.style.transform = s.dir===-1?'scaleX(-1)':''; }, 500);
+    s.dart = 2.5; // bolt away
+    chat(s, ['Hey!', 'Rude!', 'Boop!', '!!!', 'Eep!', 'Excuse me?'][Math.floor(Math.random()*6)]);
+}
+function setName(el, data) {
+    const tag = el.querySelector('.fish-name');
+    tag.textContent = (data.name_emoji ? data.name_emoji + ' ' : '') + data.name;
+}
 function updateSwimmer(s, data) {
-    if (s.data.colour!==data.colour||s.data.hat!==data.hat||s.data.outfit!==data.outfit||s.data.style!==data.style)
-        s.sprite.innerHTML = fishSVG(data.colour, data.hat, data.outfit, data.style);
-    if (s.data.name!==data.name) { s.el.querySelector('.fish-name').textContent = data.name; s.el.title='Click to edit '+data.name; }
-    if (s.data.size!==data.size) s.el.style.width = (120*data.size)+'px';
+    const a = s.data, look = a.colour!==data.colour||a.colour2!==data.colour2||a.style!==data.style||
+        a.species!==data.species||a.pattern!==data.pattern||a.hat!==data.hat||a.outfit!==data.outfit||a.accessory!==data.accessory;
+    if (look) s.sprite.innerHTML = fishSVG(fishOpts(data));
+    if (a.name!==data.name || a.name_emoji!==data.name_emoji) { setName(s.el, data); s.el.title='Click to edit '+data.name; }
+    if (a.size!==data.size) s.el.style.width = (120*data.size)+'px';
     s.data = data;
 }
+
+// Food flakes for the feeding interaction. The whole feed lasts ~10s max:
+// food sinks at a steady pace, fish dash to it, and anything left clears.
+const foodFlakes = [];
+let feedingUntil = 0;   // timestamp; while > now, fish are in "feed frenzy"
+
+function dropFood(atX) {
+    const n = 8 + Math.floor(Math.random()*6);
+    const baseX = atX != null ? atX : window.innerWidth*0.2 + Math.random()*window.innerWidth*0.6;
+    for (let i = 0; i < n; i++) {
+        const f = document.createElement('div'); f.className = 'food';
+        const x = Math.max(20, Math.min(window.innerWidth-20, baseX + (Math.random()-0.5)*160));
+        f.style.cssText = `left:${x}px; top:0;`;
+        document.getElementById('event-layer').appendChild(f);
+        foodFlakes.push({ el: f, x, y: -10, vx: (Math.random()-0.5)*16, eaten: false, born: performance.now() });
+    }
+    feedingUntil = performance.now() + 10000;   // 10s frenzy cap
+}
+
 let lastTime = performance.now();
 function tick(now) {
     const dt = Math.min((now-lastTime)/1000, 0.05); lastTime = now; const t = now/1000;
+
+
+    // advance food flakes: steady sink, gentle drift, auto-despawn after 9s
+    for (let i = foodFlakes.length-1; i >= 0; i--) {
+        const f = foodFlakes[i];
+        if (f.eaten || (now - f.born) > 9000 || f.y > window.innerHeight - BOTTOM_MARGIN + 30) {
+            f.el.remove(); foodFlakes.splice(i,1); continue;
+        }
+        f.y += 95*dt; f.x += f.vx*dt;
+        f.el.style.transform = `translate(${f.x - parseFloat(f.el.style.left)}px, ${f.y}px)`;
+    }
+
     swimmers.forEach(s => {
-        const maxX = window.innerWidth - 130*s.data.size;
-        s.x += s.dir * s.baseSpeed * effSpeedFactor(s) * globalSpeed * dt;
-        if (s.x<=0){s.x=0;s.dir=1;s.sprite.classList.remove('face-left');}
-        if (s.x>=maxX){s.x=maxX;s.dir=-1;s.sprite.classList.add('face-left');}
-        s.wobbleTimer -= dt;
-        if (s.wobbleTimer<=0){ s.wobbleTimer=3+Math.random()*7; s.baseSpeed=30+Math.random()*60; s.targetY=randDepth();
-            if (s.data.randomize){ s.randSpeed=0.5+Math.random()*2; s.randSway=0.3+Math.random()*2; } }
-        if (s.targetY!==undefined) s.baseY += (s.targetY-s.baseY)*Math.min(1, dt*0.5);
-        const y = s.baseY + Math.sin(t*s.swayFreq*2*Math.PI + s.phase)*s.baseSway*effSwayFactor(s)*globalSway;
-        s.el.style.transform = `translate(${s.x}px, ${y}px)`;
+        const w = 120*s.data.size, maxX = window.innerWidth - w;
+        const cx = s.x + w/2, cy = s.baseY + 50*s.data.size;
+
+        // being dragged: just render where the pointer put it, skip AI
+        if (s.dragging) {
+            s.el.style.transform = `translate(${s.x}px, ${s.baseY}px) rotate(${Math.max(-20,Math.min(20,(s.flingX||0)*1.5))}deg)`;
+            s.prevY = s.baseY; return;
+        }
+
+        // night sleep: drift to the bottom, barely move, zzz
+        const sleeping = document.body.classList.contains('night') && !raceOn && !(now < feedingUntil);
+        if (sleeping && !s.zzz && Math.random() < 0.004) { s.zzz = mkZzz(s); }
+        else if (!sleeping && s.zzz) { s.zzz.remove(); s.zzz = null; }
+
+        // racing: line up and sprint
+        if (raceOn) {
+            s.dir = 1; s.sprite.classList.remove('face-left');
+            s.x += s.raceSpeed * dt;
+            s.baseY += (s.raceLane - s.baseY) * Math.min(1, dt*3);
+            if (s.x >= maxX && !raceWinner) { raceWinner = s; announceWinner(s); }
+            s.el.style.transform = `translate(${Math.min(s.x,maxX)}px, ${s.baseY}px)`;
+            return;
+        }
+
+        // hunt nearest food (only while feeding is active)
+        let target = null, best = 1e9;
+        if (now < feedingUntil) for (const f of foodFlakes) { if (f.eaten) continue; const dx=f.x-cx, dy=f.y-cy, d=dx*dx+dy*dy; if (d<best){best=d;target=f;} }
+        const hunting = !!target;
+
+        // laser dot chase
+        let chasingLaser = false;
+        if (laserOn && laser.active) {
+            const dx = laser.x - cx, dy = laser.y - cy, dist = Math.hypot(dx,dy);
+            if (dist > 4) { s.x += (dx/dist) * Math.min(dist, 260) * dt * 1.4; s.baseY += (dy/dist) * Math.min(dist,200) * dt * 1.4; s.dir = dx>0?1:-1; chasingLaser = true; }
+        }
+
+        // flee the cursor (not while chasing food/laser)
+        s.fleeX = 0; s.fleeY = 0;
+        if (pointer.active && !hunting && !chasingLaser) {
+            const dx = cx - pointer.x, dy = cy - pointer.y, dist = Math.hypot(dx,dy);
+            if (dist < 140 && dist > 0.1) { const force = (140-dist)/140; s.fleeX = (dx/dist)*force*180; s.fleeY = (dy/dist)*force*120; }
+        }
+
+        // base horizontal motion
+        const sleepMul = sleeping ? 0.15 : 1;
+        let vx = s.dir * s.baseSpeed * effSpeedFactor(s) * globalSpeed * (1 + s.dart) * sleepMul;
+        if (hunting) { const dir = Math.sign(target.x - cx) || s.dir; vx = dir * 320; s.dir = dir; }
+        if (!chasingLaser) { vx += s.fleeX; s.x += vx * dt; }
+
+        if (s.x<=0){s.x=0;s.dir=1;}
+        if (s.x>=maxX){s.x=maxX;s.dir=-1;}
+        s.sprite.classList.toggle('face-left', s.dir===-1);
+
+        // darts
+        s.dartTimer -= dt;
+        if (s.dartTimer<=0){ s.dartTimer = 5+Math.random()*12; s.dart = 1.4+Math.random()*1.2; }
+        s.dart += (0 - s.dart) * Math.min(1, dt*1.5);
+
+        // chat bubbles
+        s.chatTimer -= dt;
+        if (s.chatTimer <= 0) { s.chatTimer = 12+Math.random()*25; if (!sleeping && Math.random()<0.6) chat(s, randomThought()); }
+
+        // depth wander / nibble (paused while feeding/sleeping)
+        if (!hunting && !sleeping && !chasingLaser) {
+            s.wobbleTimer -= dt;
+            if (s.wobbleTimer<=0){ s.wobbleTimer=3+Math.random()*7; s.baseSpeed=30+Math.random()*60; s.targetY=randDepth();
+                if (s.data.randomize){ s.randSpeed=0.5+Math.random()*2; s.randSway=0.3+Math.random()*2; } }
+            s.nibbleTimer -= dt;
+            if (s.nibbleTimer<=0){ s.nibbleTimer = 8+Math.random()*14; s.targetY = window.innerHeight - BOTTOM_MARGIN - 6; setTimeout(()=>{ s.targetY=randDepth(); }, 1800+Math.random()*1500); }
+        }
+        if (sleeping) s.targetY = window.innerHeight - BOTTOM_MARGIN - 10;
+
+        if (hunting) s.targetY = target.y;
+        if (s.targetY!==undefined && !chasingLaser) s.baseY += (s.targetY-s.baseY)*Math.min(1, dt*(hunting?5:0.5));
+        s.baseY += s.fleeY * dt;
+        s.baseY = Math.max(TOP_MARGIN, Math.min(window.innerHeight-BOTTOM_MARGIN, s.baseY));
+
+        // eat food on contact
+        if (target && best < (46*s.data.size)**2) { target.eaten = true; popHeart(cx, s.baseY); bumpStat('snacks'); }
+
+        const swayMul = sleeping ? 0.3 : 1;
+        const y = s.baseY + Math.sin(t*s.swayFreq*2*Math.PI + s.phase)*s.baseSway*effSwayFactor(s)*globalSway*swayMul;
+
+        const dy = y - s.prevY; s.prevY = y;
+        const targetBank = Math.max(-18, Math.min(18, dy*3)) * (s.dir===-1?-1:1);
+        s.bank += (targetBank - s.bank) * Math.min(1, dt*6);
+
+        s.el.style.transform = `translate(${s.x}px, ${y}px) rotate(${s.bank}deg)`;
+        if (s.zzz) { s.zzz.style.left = (s.x + w*0.6) + 'px'; s.zzz.style.top = (y + 10) + 'px'; }
     });
     requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
+
+// little heart bubble when a fish eats
+function popHeart(x, y) {
+    const h = document.createElement('div'); h.className='food-heart'; h.textContent='💛';
+    h.style.cssText = `left:${x}px; top:${y}px;`;
+    document.getElementById('event-layer').appendChild(h);
+    setTimeout(()=>h.remove(), 1200);
+}
+
+/* ===================== fun: chat, sleep ===================== */
+const THOUGHTS = ['mmm, algae 😋','is this all there is?','I am the captain now 🫡','blub blub','swim swim swim','where are my keys','5 more laps','do fish dream?','someone fed us! 🍤','best tank ever','I saw a sock once','glug','🫧🫧🫧','top of the food chain (I am not)','Mondays, am I right?'];
+function randomThought(){ return THOUGHTS[Math.floor(Math.random()*THOUGHTS.length)]; }
+function chat(s, text){
+    if (s._chatEl) s._chatEl.remove();
+    const b = document.createElement('div'); b.className='chat-bubble'; b.textContent=text;
+    s.el.appendChild(b); s._chatEl = b;
+    setTimeout(()=>{ if(b===s._chatEl){b.remove(); s._chatEl=null;} }, 3000);
+}
+function mkZzz(s){ const z=document.createElement('div'); z.className='zzz'; z.textContent='z z z'; document.getElementById('event-layer').appendChild(z); return z; }
+
+/* ===================== fun: stats ===================== */
+const stats = { drags:0, pokes:0, snacks:0, races:0, boots: performance.now() };
+function bumpStat(k){ stats[k] = (stats[k]||0)+1; renderStats(); milestone(k); }
+function renderStats(){
+    const el = document.getElementById('fun-stats'); if (!el) return;
+    const laps = Math.round((performance.now()-stats.boots)/1000/8);
+    el.innerHTML = `🐟 <b>${swimmers.size}</b> fish · 🍤 <b>${stats.snacks}</b> snacks · 👆 <b>${stats.pokes}</b> pokes · 🤚 <b>${stats.drags}</b> drags · 🏁 <b>${stats.races}</b> races`;
+}
+function milestone(k){
+    if (k==='pokes' && stats.pokes%25===0) toast(`${stats.pokes} pokes! These fish are very patient 🐟`);
+    if (k==='snacks' && stats.snacks%50===0) toast(`${stats.snacks} snacks eaten! 🍤`);
+}
+
+/* ===================== fun: fish race ===================== */
+let raceOn=false, raceWinner=null;
+function startRace(){
+    if (raceOn) return; raceOn=true; raceWinner=null; stats.races++; renderStats();
+    const list=[...swimmers.values()]; const lanes=list.length;
+    list.forEach((s,i)=>{ s.x=10; s.raceLane = TOP_MARGIN + (i+0.5)*((window.innerHeight-TOP_MARGIN-BOTTOM_MARGIN)/lanes); s.raceSpeed = 180+Math.random()*220; });
+    toast('🏁 On your marks… GO!');
+}
+function announceWinner(s){
+    toast('🏆 ' + s.data.name + ' wins the race!');
+    chat(s, '🏆 WINNER!');
+    setTimeout(()=>{ raceOn=false; [...swimmers.values()].forEach(z=>{ z.targetY=randDepth(); }); }, 2500);
+}
+
+/* ===================== fun: laser + ball ===================== */
+let laserOn=false; const laser={x:0,y:0,active:false}; let laserDot=null;
+function toggleLaser(){
+    laserOn=!laserOn; document.body.classList.toggle('laser-on', laserOn);
+    if (laserOn){ laserDot=document.createElement('div'); laserDot.className='laser-dot'; document.body.appendChild(laserDot); laser.active=true; toast('🔴 Laser on — move your mouse! (click Laser again to stop)'); }
+    else { if(laserDot)laserDot.remove(); laser.active=false; }
+}
+window.addEventListener('mousemove', e=>{ laser.x=e.clientX; laser.y=e.clientY; if(laserDot){ laserDot.style.left=(e.clientX-8)+'px'; laserDot.style.top=(e.clientY-8)+'px'; } });
+
+function dropBall(){
+    const ball=document.createElement('div'); ball.className='ev'; ball.style.cssText='z-index:11;left:50%;top:-60px;font-size:40px;transition:top 0.6s ease-in;';
+    ball.textContent='⚽'; document.getElementById('event-layer').appendChild(ball);
+    let bx=window.innerWidth/2, by=-60, vx=(Math.random()-0.5)*120, vy=0, floorY=window.innerHeight-BOTTOM_MARGIN;
+    ball.style.transition=''; let alive=true;
+    (function roll(){ if(!alive)return; vy+=380*0.016; by+=vy*0.016; bx+=vx*0.016;
+        if(by>=floorY){ by=floorY; vy*=-0.6; if(Math.abs(vy)<30)vy=0; }
+        if(bx<20||bx>window.innerWidth-20){ vx*=-0.7; bx=Math.max(20,Math.min(window.innerWidth-20,bx)); }
+        vx*=0.992;
+        ball.style.left=bx+'px'; ball.style.top=by+'px';
+        requestAnimationFrame(roll);
+    })();
+    setTimeout(()=>{ alive=false; ball.style.transition='opacity 0.6s'; ball.style.opacity='0'; setTimeout(()=>ball.remove(),600); }, 12000);
+}
+
+/* ===================== fun: tap the glass ===================== */
+function tapGlass(){
+    document.body.classList.add('glass-shake');
+    [...swimmers.values()].forEach(s=>{ s.dart=3; s.dir=Math.random()<0.5?-1:1; s.targetY=randDepth(); });
+    setTimeout(()=>document.body.classList.remove('glass-shake'), 450);
+    const sign=document.getElementById('glass-sign'); sign.classList.add('show');
+    setTimeout(()=>sign.classList.remove('show'), 1800);
+}
+
+/* ===================== fun: ambient floaters ===================== */
+function floater(html, opts){
+    const f=document.createElement('div'); f.className='ev'; f.innerHTML=html;
+    f.style.cssText=`z-index:${opts.z||23};`+opts.css; document.getElementById('event-layer').appendChild(f);
+    setTimeout(()=>f.remove(), opts.life||12000); return f;
+}
+function sendDiver(){
+    const d=floater(`<svg width="70" height="110" viewBox="0 0 70 110"><ellipse cx="35" cy="30" rx="18" ry="20" fill="#f5a623"/><circle cx="35" cy="30" r="13" fill="#bce3f0" opacity="0.85"/><rect x="22" y="46" width="26" height="34" rx="8" fill="#2b6cb0"/><rect x="20" y="20" width="6" height="16" rx="3" fill="#888"/><rect x="16" y="14" width="14" height="10" rx="2" fill="#aaa"/><rect x="16" y="78" width="9" height="22" rx="4" fill="#2b6cb0"/><rect x="45" y="78" width="9" height="22" rx="4" fill="#2b6cb0"/><path d="M48 52 q14 6 12 -8" stroke="#f5a623" stroke-width="6" fill="none"/></svg>`,
+        {css:`left:18%;top:-120px;transition:top 4s ease, transform 4s ease;`, life:11000});
+    requestAnimationFrame(()=>{ d.style.top='40vh'; });
+    setTimeout(()=>{ d.firstChild && (d.style.transform='rotate(8deg)'); }, 4200);
+    setTimeout(()=>{ d.style.transition='top 4s ease'; d.style.top='-120px'; }, 6500);
+    // thumbs up
+    setTimeout(()=>{ const tu=document.createElement('div'); tu.textContent='👍'; tu.style.cssText='position:absolute;left:54px;top:30px;font-size:18px;'; d.appendChild(tu); }, 4300);
+}
+function sendDuck(){
+    const f=floater(`<div style="font-size:46px">🦆</div>`, {css:`left:${10+Math.random()*70}%;top:-50px;transition:top 1.2s ease;`, life:9000});
+    requestAnimationFrame(()=>f.style.top='62px');
+    let t=0; const bob=setInterval(()=>{ t+=0.1; f.style.marginTop=Math.sin(t)*6+'px'; }, 50);
+    setTimeout(()=>{ clearInterval(bob); f.style.transition='top 1s ease, opacity 1s'; f.style.top='-60px'; }, 7000);
+}
+function sendSub(){
+    const f=floater(`<svg width="180" height="80" viewBox="0 0 180 80"><ellipse cx="90" cy="45" rx="80" ry="26" fill="#3a5a40"/><path d="M150 45 l24 -12 v24 Z" fill="#2d4531"/><rect x="78" y="14" width="24" height="18" rx="5" fill="#3a5a40"/><rect x="86" y="6" width="5" height="12" fill="#2d4531"/><circle cx="60" cy="45" r="9" fill="#bce3f0"/><circle cx="92" cy="45" r="9" fill="#bce3f0"/><circle cx="124" cy="45" r="9" fill="#bce3f0"/></svg>`,
+        {z:6, css:`left:-200px;top:${30+Math.random()*30}vh;transition:left 14s linear;opacity:0.85;`, life:15000});
+    requestAnimationFrame(()=>f.style.left='110vw');
+}
+function sendBottle(){
+    const f=floater(`<div style="font-size:34px;transform:rotate(60deg)">🍾</div>`, {css:`left:-60px;top:90px;transition:left 11s linear;`, life:12000});
+    requestAnimationFrame(()=>f.style.left='110vw');
+    f.style.cursor='pointer'; f.style.pointerEvents='auto';
+    f.addEventListener('click', ()=>{ const notes=['"Send help, out of snacks" 🆘','"Greetings from tank 7!" 👋','"The cat did it." 🐈','"I owe Bubbles 3 pebbles."','"Wish you were here 🌊"']; toast(notes[Math.floor(Math.random()*notes.length)]); });
+}
+function sendSock(){
+    floater(`<div style="font-size:30px">🧦</div>`, {z:6, css:`left:-40px;top:${40+Math.random()*30}vh;transition:left 10s linear;transform:rotate(20deg);opacity:0.9;`, life:11000}).style.left='110vw';
+}
+
+/* ===================== fun: kiosk ===================== */
+function enterKiosk(){
+    document.body.classList.add('kiosk'); closeFun();
+    if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{});
+}
+function exitKiosk(){ document.body.classList.remove('kiosk'); if (document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }
+window.addEventListener('keydown', e=>{ if (e.key==='Escape' && document.body.classList.contains('kiosk')) exitKiosk(); });
+
+/* ===================== fun menu wiring ===================== */
+const funMenu = document.getElementById('fun-menu');
+function closeFun(){ funMenu.classList.remove('show'); }
+document.getElementById('fun-btn').addEventListener('click', (e)=>{ e.stopPropagation(); renderStats(); funMenu.classList.toggle('show'); });
+document.addEventListener('click', (e)=>{ if (!funMenu.contains(e.target) && e.target.id!=='fun-btn') closeFun(); });
+document.querySelectorAll('.fun-item').forEach(b=>b.addEventListener('click', ()=>{
+    const fn=b.dataset.fun;
+    ({ race:startRace, laser:toggleLaser, ball:dropBall, glass:tapGlass, diver:sendDiver,
+       duck:sendDuck, sub:sendSub, bottle:sendBottle, sock:sendSock, kiosk:enterKiosk }[fn])();
+    if (fn!=='laser') closeFun();
+}));
+
+// tap-to-feed anywhere on the tank background
+fishLayer.parentElement.addEventListener('click', () => {}); // no-op anchor
+document.addEventListener('dblclick', (e)=>{
+    // double-click empty water = feed there
+    if (e.target.closest('.fish') || e.target.closest('.panel') || e.target.closest('.fun-menu') || e.target.closest('.ui-top')) return;
+    dropFood(e.clientX); toast('Dinner time! 🍤');
+});
+
+// random ambient floaters every so often
+const FLOATERS = [sendDuck, sendSub, sendBottle, sendSock, sendDiver];
+setInterval(()=>{ if (document.hidden) return; if (Math.random()<0.5) FLOATERS[Math.floor(Math.random()*FLOATERS.length)](); }, 45000);
 
 /* ===================== events ===================== */
 const eventLayer = document.getElementById('event-layer');
@@ -666,6 +1108,7 @@ function closePanel(which) {
     document.getElementById(which+'-panel').classList.remove('show');
 }
 document.getElementById('open-settings').addEventListener('click', () => { renderFishList(); openPanel('settings'); });
+document.getElementById('feed-btn').addEventListener('click', () => { dropFood(); toast('Dinner time! 🍤'); });
 document.getElementById('open-add').addEventListener('click', () => openEditor(null));
 document.getElementById('add-from-settings').addEventListener('click', () => { closePanel('settings'); openEditor(null); });
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closePanel(b.dataset.close)));
@@ -702,9 +1145,9 @@ function renderFishList() {
     const host = document.getElementById('fish-list'); host.innerHTML = '';
     [...swimmers.values()].forEach(s => {
         const d = s.data; const row = document.createElement('div'); row.className = 'fish-row';
-        row.innerHTML = `<div class="thumb">${fishSVG(d.colour, d.hat, d.outfit, d.style)}</div>
+        row.innerHTML = `<div class="thumb">${fishSVG(fishOpts(d))}</div>
             <div class="info"><div class="fr-name">${escapeHtml(d.name)}</div>
-            <div class="fr-stats">${d.style} · speed ${d.speed.toFixed(1)}× · ${d.randomize?'random':'fixed'}</div></div>
+            <div class="fr-stats">${d.species==='fish'?d.style:d.species} · speed ${d.speed.toFixed(1)}× · ${d.randomize?'random':'fixed'}</div></div>
             <button class="mini-btn edit">Edit</button>`;
         row.querySelector('.edit').addEventListener('click', () => { closePanel('settings'); openEditor(d.fish_id); });
         host.appendChild(row);
@@ -716,33 +1159,53 @@ function escapeHtml(str){ const d=document.createElement('div'); d.textContent=s
 const ed = {
     fishId: null,
     name: document.getElementById('ed-name'),
-    colour: '#ff8c42', style: 'chunky', hat: 'none', outfit: 'none',
+    emoji: document.getElementById('ed-emoji'),
+    colour: '#ff8c42', colour2: '#ffffff', style: 'chunky', species: 'fish',
+    pattern: 'none', hat: 'none', outfit: 'none', accessory: 'none',
     randomize: document.getElementById('ed-randomize'),
 };
 const edSpeed = makeSlider(document.getElementById('ed-speed-slider'), v => { document.getElementById('ed-speed-val').textContent = v.toFixed(1)+'×'; });
 const edSway  = makeSlider(document.getElementById('ed-sway-slider'),  v => { document.getElementById('ed-sway-val').textContent = v.toFixed(1)+'×'; });
 const edSize  = makeSlider(document.getElementById('ed-size-slider'),  v => { document.getElementById('ed-size-val').textContent = v.toFixed(1)+'×'; edPreview(); });
 
+function edData() {
+    return { colour: ed.colour, colour2: ed.colour2, style: ed.style, species: ed.species,
+             pattern: ed.pattern, hat: ed.hat, outfit: ed.outfit, accessory: ed.accessory };
+}
 function edPreview() {
-    document.getElementById('pv-fish').innerHTML = fishSVG(ed.colour, ed.hat, ed.outfit, ed.style);
+    document.getElementById('pv-fish').innerHTML = fishSVG(edData());
     document.getElementById('pv-fish').style.setProperty('--pv-scale', edSize.get());
-    document.getElementById('pv-name').textContent = ed.name.value.trim() || 'Your fish';
-    document.querySelectorAll('[data-style-thumb]').forEach(el => el.innerHTML = fishSVG(ed.colour, 'none', 'none', el.dataset.styleThumb));
-    document.querySelectorAll('[data-hat-thumb]').forEach(el => el.innerHTML = fishSVG(ed.colour, el.dataset.hatThumb, 'none', ed.style));
-    document.querySelectorAll('[data-outfit-thumb]').forEach(el => el.innerHTML = fishSVG(ed.colour, 'none', el.dataset.outfitThumb, ed.style));
+    document.getElementById('pv-name').textContent = (ed.emoji.value ? ed.emoji.value+' ' : '') + (ed.name.value.trim() || 'Your fish');
+    // thumbnails reflect current colour + style/species context
+    const ctx = { colour: ed.colour, colour2: ed.colour2, style: ed.style, species: ed.species };
+    document.querySelectorAll('[data-style-thumb]').forEach(el => el.innerHTML = fishSVG({colour: ed.colour, style: el.dataset.styleThumb, species:'fish'}));
+    document.querySelectorAll('[data-species-thumb]').forEach(el => el.innerHTML = fishSVG({colour: ed.colour, style: ed.style, species: el.dataset.speciesThumb}));
+    document.querySelectorAll('[data-pattern-thumb]').forEach(el => el.innerHTML = fishSVG({...ctx, pattern: el.dataset.patternThumb}));
+    document.querySelectorAll('[data-hat-thumb]').forEach(el => el.innerHTML = fishSVG({...ctx, hat: el.dataset.hatThumb}));
+    document.querySelectorAll('[data-outfit-thumb]').forEach(el => el.innerHTML = fishSVG({...ctx, outfit: el.dataset.outfitThumb}));
+    document.querySelectorAll('[data-accessory-thumb]').forEach(el => el.innerHTML = fishSVG({...ctx, accessory: el.dataset.accessoryThumb}));
 }
 function edRefreshSelections() {
-    document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('selected', s.dataset.colour.toLowerCase()===ed.colour.toLowerCase()));
+    document.querySelectorAll('[data-swatch-for="colour"]').forEach(s => s.classList.toggle('selected', s.dataset.colour.toLowerCase()===ed.colour.toLowerCase()));
+    document.querySelectorAll('[data-swatch-for="colour2"]').forEach(s => s.classList.toggle('selected', s.dataset.colour.toLowerCase()===ed.colour2.toLowerCase()));
     document.querySelectorAll('[data-pick="style"]').forEach(p => p.classList.toggle('selected', p.dataset.id===ed.style));
+    document.querySelectorAll('[data-pick="species"]').forEach(p => p.classList.toggle('selected', p.dataset.id===ed.species));
+    document.querySelectorAll('[data-pick="pattern"]').forEach(p => p.classList.toggle('selected', p.dataset.id===ed.pattern));
     document.querySelectorAll('[data-pick="hat"]').forEach(p => p.classList.toggle('selected', p.dataset.id===ed.hat));
     document.querySelectorAll('[data-pick="outfit"]').forEach(p => p.classList.toggle('selected', p.dataset.id===ed.outfit));
+    document.querySelectorAll('[data-pick="accessory"]').forEach(p => p.classList.toggle('selected', p.dataset.id===ed.accessory));
+    // style picker only matters for the "fish" species — dim it otherwise
+    const styleWrap = document.getElementById('style-group');
+    if (styleWrap) styleWrap.style.opacity = ed.species === 'fish' ? 1 : 0.4;
 }
-document.querySelectorAll('.swatch').forEach(s => s.addEventListener('click', () => { ed.colour = s.dataset.colour; document.getElementById('ed-custom-colour').value = s.dataset.colour; edRefreshSelections(); edPreview(); }));
+document.querySelectorAll('[data-swatch-for="colour"]').forEach(s => s.addEventListener('click', () => { ed.colour = s.dataset.colour; document.getElementById('ed-custom-colour').value = s.dataset.colour; edRefreshSelections(); edPreview(); }));
+document.querySelectorAll('[data-swatch-for="colour2"]').forEach(s => s.addEventListener('click', () => { ed.colour2 = s.dataset.colour; document.getElementById('ed-custom-colour2').value = s.dataset.colour; edRefreshSelections(); edPreview(); }));
 document.getElementById('ed-custom-colour').addEventListener('input', e => { ed.colour = e.target.value; edRefreshSelections(); edPreview(); });
-document.querySelectorAll('[data-pick="style"]').forEach(p => p.addEventListener('click', () => { ed.style = p.dataset.id; edRefreshSelections(); edPreview(); }));
-document.querySelectorAll('[data-pick="hat"]').forEach(p => p.addEventListener('click', () => { ed.hat = p.dataset.id; edRefreshSelections(); edPreview(); }));
-document.querySelectorAll('[data-pick="outfit"]').forEach(p => p.addEventListener('click', () => { ed.outfit = p.dataset.id; edRefreshSelections(); edPreview(); }));
+document.getElementById('ed-custom-colour2').addEventListener('input', e => { ed.colour2 = e.target.value; edRefreshSelections(); edPreview(); });
+function bindPicks(kind) { document.querySelectorAll(`[data-pick="${kind}"]`).forEach(p => p.addEventListener('click', () => { ed[kind] = p.dataset.id; edRefreshSelections(); edPreview(); })); }
+['style','species','pattern','hat','outfit','accessory'].forEach(bindPicks);
 ed.name.addEventListener('input', edPreview);
+ed.emoji.addEventListener('input', edPreview);
 ed.randomize.addEventListener('change', () => { document.getElementById('manual-sliders').style.opacity = ed.randomize.checked ? 0.4 : 1; document.getElementById('manual-sliders').style.pointerEvents = ed.randomize.checked ? 'none' : 'auto'; });
 document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); tab.classList.add('active');
@@ -752,14 +1215,16 @@ document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', (
 
 function openEditor(fishId) {
     ed.fishId = fishId;
-    // reset tabs to basics
     document.querySelector('.tab[data-tab="basics"]').click();
     if (fishId) {
         const s = swimmers.get(fishId); const d = s ? s.data : null;
         if (!d) return;
         document.getElementById('editor-title').textContent = 'Edit ' + d.name;
-        ed.name.value = d.name; ed.colour = d.colour; ed.style = d.style; ed.hat = d.hat; ed.outfit = d.outfit;
+        ed.name.value = d.name; ed.emoji.value = d.name_emoji || '';
+        ed.colour = d.colour; ed.colour2 = d.colour2; ed.style = d.style; ed.species = d.species;
+        ed.pattern = d.pattern; ed.hat = d.hat; ed.outfit = d.outfit; ed.accessory = d.accessory;
         document.getElementById('ed-custom-colour').value = d.colour;
+        document.getElementById('ed-custom-colour2').value = d.colour2;
         edSpeed.set(d.speed); document.getElementById('ed-speed-val').textContent = d.speed.toFixed(1)+'×';
         edSway.set(d.sway);   document.getElementById('ed-sway-val').textContent = d.sway.toFixed(1)+'×';
         edSize.set(d.size);   document.getElementById('ed-size-val').textContent = d.size.toFixed(1)+'×';
@@ -769,8 +1234,11 @@ function openEditor(fishId) {
         document.getElementById('account-hint').style.display = 'none';
     } else {
         document.getElementById('editor-title').textContent = 'Add a fish';
-        ed.name.value = ''; ed.colour = '#ff8c42'; ed.style = 'chunky'; ed.hat = 'none'; ed.outfit = 'none';
+        ed.name.value = ''; ed.emoji.value = '';
+        ed.colour = '#ff8c42'; ed.colour2 = '#ffffff'; ed.style = 'chunky'; ed.species = 'fish';
+        ed.pattern = 'none'; ed.hat = 'none'; ed.outfit = 'none'; ed.accessory = 'none';
         document.getElementById('ed-custom-colour').value = '#ff8c42';
+        document.getElementById('ed-custom-colour2').value = '#ffffff';
         edSpeed.set(1); document.getElementById('ed-speed-val').textContent = '1.0×';
         edSway.set(1);  document.getElementById('ed-sway-val').textContent = '1.0×';
         edSize.set(1);  document.getElementById('ed-size-val').textContent = '1.0×';
@@ -786,9 +1254,10 @@ function openEditor(fishId) {
 
 document.getElementById('ed-save').addEventListener('click', async () => {
     if (!ed.name.value.trim()) { toast('Your fish needs a name!'); return; }
-    const payload = { fish_id: ed.fishId, name: ed.name.value, colour: ed.colour, style: ed.style,
-        hat: ed.hat, outfit: ed.outfit, speed: edSpeed.get(), sway: edSway.get(), size: edSize.get(),
-        randomize: ed.randomize.checked };
+    const payload = { fish_id: ed.fishId, name: ed.name.value, name_emoji: ed.emoji.value,
+        colour: ed.colour, colour2: ed.colour2, style: ed.style, species: ed.species,
+        pattern: ed.pattern, hat: ed.hat, outfit: ed.outfit, accessory: ed.accessory,
+        speed: edSpeed.get(), sway: edSway.get(), size: edSize.get(), randomize: ed.randomize.checked };
     const res = await api('fish/save', payload);
     if (!res.ok) { toast(res.error || 'Could not save'); return; }
     closePanel('editor'); toast(ed.fishId ? 'Fish updated 💾' : 'Fish released! 🐠');

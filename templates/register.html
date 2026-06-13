@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create account — Fishtank</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh; font-family: 'Fredoka', system-ui, sans-serif;
+            background: linear-gradient(180deg, #0d7ea8 0%, #0a5e8c 45%, #062f52 100%);
+            color: #fff; display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+        }
+        .card {
+            width: 100%; max-width: 380px;
+            background: rgba(6, 33, 56, 0.55); border: 1px solid rgba(255,255,255,0.18);
+            backdrop-filter: blur(10px); border-radius: 22px; padding: 2rem;
+        }
+        h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+        .sub { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 1.5rem; line-height: 1.5; }
+        .flash { background: rgba(255, 89, 94, 0.25); border: 1px solid rgba(255,89,94,0.6);
+                 border-radius: 10px; padding: 10px 14px; font-size: 14px; margin-bottom: 1rem; }
+        label { display: block; font-size: 13px; color: rgba(255,255,255,0.55); margin: 12px 0 6px; }
+        input {
+            width: 100%; padding: 12px 14px; border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.25);
+            background: rgba(255,255,255,0.08); color: #fff;
+            font-family: inherit; font-size: 15px;
+        }
+        input:focus { outline: 2px solid #ffb35c; border-color: transparent; }
+        button {
+            width: 100%; margin-top: 1.4rem; padding: 13px; border-radius: 13px; border: none;
+            cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600;
+            background: linear-gradient(135deg, #ffb35c, #ff8c42); color: #4a2200;
+        }
+        .alt { font-size: 13px; color: rgba(255,255,255,0.5); text-align: center; margin-top: 14px; }
+        .alt a { color: #ffb35c; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>🐠 Create an account</h1>
+    <div class="sub">Totally optional — it just means your fish follows you to any device. Any fish you've already made in this browser comes with you.</div>
+    {% if error %}<div class="flash">{{ error }}</div>{% endif %}
+    <form method="POST" action="{{ url_for('register', next=request.args.get('next', '')) }}">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" maxlength="64" required autofocus>
+        <label for="password">Password (6+ characters)</label>
+        <input type="password" id="password" name="password" minlength="6" required>
+        <button type="submit">Create account</button>
+    </form>
+    <div class="alt">Already have one? <a href="{{ url_for('login', next=request.args.get('next', '')) }}">Log in</a></div>
+</div>
+</body>
+</html>
